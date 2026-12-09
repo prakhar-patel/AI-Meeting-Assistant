@@ -1,42 +1,117 @@
 # AI Meeting Assistant
 
-AI Meeting Assistant helps turn meeting recordings into useful, searchable notes. It is intended to transcribe recordings, extract action items, and answer questions grounded in the transcript using retrieval-augmented generation (RAG).
+AI Meeting Assistant transcribes YouTube videos or local audio/video files and turns meetings into transcripts, summaries, action items, decisions, open questions, and an interactive RAG-powered chat.
 
-> **Project status:** This repository does not yet contain application source files. Setup commands, configuration, and implementation details will be added as the project is built.
+## Features
 
-## Planned Capabilities
+- YouTube URL and local file support
+- English transcription with local OpenAI Whisper
+- Hinglish transcription with the Sarvam API
+- AI-generated meeting title and summary
+- Action item, decision, and open-question extraction
+- RAG chat grounded in the meeting transcript
+- Streamlit web interface and interactive CLI
 
-- Transcribe meeting recordings
-- Extract action items from transcripts
-- Ask questions about a meeting and receive answers based on its transcript
-- Use retrieval-augmented generation (RAG) to find relevant transcript context
+## Tech Stack
 
-## How It Works
-
-The planned workflow is:
-
-1. Provide a meeting recording.
-2. Generate a transcript.
-3. Extract action items from the transcript.
-4. Index transcript content for retrieval.
-5. Ask questions and receive answers grounded in relevant transcript passages.
-
-## Getting Started
-
-There is not yet an application implementation or dependency manifest in this repository, so it cannot currently be installed or run. Usage and installation instructions will be added alongside the application code.
+- Python
+- Streamlit
+- OpenAI Whisper
+- Mistral AI and LangChain
+- ChromaDB
+- Hugging Face Sentence Transformers
+- yt-dlp and PyDub
+- FFmpeg
+- Sarvam Speech-to-Text API
 
 ## Project Structure
 
-The project structure and module documentation will be added as the implementation takes shape.
+```text
+AI-Meeting-Assistant/
+├── app.py
+├── main.py
+├── test.py
+├── Requirements.txt
+├── core/
+│   ├── extractor.py
+│   ├── rag_engine.py
+│   ├── summarizer.py
+│   ├── transcriber.py
+│   └── vector_store.py
+└── utils/
+    └── audio_processor.py
+```
 
-## Configuration
+## Prerequisites
 
-No environment variables or API credentials have been documented in the repository yet. Do not commit API keys or other secrets; document required configuration here when it is implemented.
+- Python 3.10 or newer
+- FFmpeg available on `PATH`
+- A Mistral API key
+- A Sarvam API key for Hinglish transcription
 
-## Contributing
+## Installation
 
-Contributions and suggestions are welcome. As the project develops, please include relevant tests and update this README when setup or usage changes.
+```bash
+git clone https://github.com/prakhar-patel/AI-Meeting-Assistant.git
+cd AI-Meeting-Assistant
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+```bash
+# Linux/macOS
+source .venv/bin/activate
+
+# Windows
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r Requirements.txt
+```
+
+## Environment Variables
+
+Create `.env` in the project root:
+
+```env
+MISTRAL_API_KEY=your_mistral_api_key
+SARVAM_API_KEY=your_sarvam_api_key
+WHISPER_MODEL=small
+SARVAM_STT_MODEL=saaras:v2.5
+```
+
+| Variable | Required | Default |
+|---|---|---|
+| `MISTRAL_API_KEY` | Yes | — |
+| `SARVAM_API_KEY` | For Hinglish | — |
+| `WHISPER_MODEL` | No | `small` |
+| `SARVAM_STT_MODEL` | No | `saaras:v2.5` |
+
+## Run the Web App
+
+```bash
+streamlit run app.py
+```
+
+## Run the CLI
+
+```bash
+python main.py
+```
+
+## Processing Pipeline
+
+1. Download YouTube audio or convert a local media file to WAV.
+2. Convert audio to mono 16 kHz and split it into chunks.
+3. Transcribe with Whisper or Sarvam.
+4. Generate a title and summary with Mistral.
+5. Extract action items, decisions, and open questions.
+6. Build a ChromaDB vector store and answer transcript questions with RAG.
 
 ## License
 
-No license has been specified yet.
+No license is currently specified.
